@@ -1,5 +1,4 @@
-export const API_ORIGIN = import.meta.env.VITE_API_ORIGIN || "http://localhost:8080";
-export const WS_URL = API_ORIGIN.replace(/^http/, "ws") + "/ws";
+export const API_ORIGIN = import.meta.env.VITE_API_URL || "http://localhost:8080";export const WS_URL = API_ORIGIN.replace(/^http/, "ws") + "/ws";
 export const imgUrl = (path) => `${API_ORIGIN}${path}`;
 export const formatDistance = (m) => (m < 1000 ? `${m} m` : `${(m / 1000).toFixed(1)} km`);
 export const categories = [
