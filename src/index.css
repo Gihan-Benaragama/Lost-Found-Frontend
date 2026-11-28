@@ -1,1 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+@theme {
+    --font-display: "Bricolage Grotesque", "Figtree", sans-serif;
+    --font-sans: "Figtree", system-ui, sans-serif;
+    --color-ink: #0f3340;
+    --color-ink-soft: #1b4a5a;
+    --color-mist: #edf3f4;
+    --color-signal: #ffc531;
+    --color-slate: #4b6169;
+    --color-line: #d3e0e3;
+    --color-coral: #b8322e;
+    --color-leaf: #187a4b;
+}
+
+html { background: var(--color-mist); }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+
+/* The one orchestrated moment: the tag swings once and settles */
+.tag-swing {
+    transform-origin: top center;
+    animation: swing 2.8s ease-in-out 0.3s both;
+}
+@keyframes swing {
+    0%   { transform: rotate(16deg); }
+    18%  { transform: rotate(-11deg); }
+    36%  { transform: rotate(7deg); }
+    54%  { transform: rotate(-4deg); }
+    72%  { transform: rotate(2deg); }
+    100% { transform: rotate(0); }
+}
+
+/* Motion that answers an action */
+.toast-in { animation: toast-in 0.25s ease-out both; }
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Loading placeholder */
+.skeleton {
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, #e1eaec 25%, #f2f6f7 50%, #e1eaec 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Map pins: a tag-shaped marker with a letter, so Lost and Found differ by more than colour */
+.pin-wrap { background: none; border: 0; }
+.pin {
+    display: grid; place-items: center;
+    width: 32px; height: 32px;
+    border: 3px solid var(--color-ink);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+    color: var(--color-ink);
+}
+.pin b { transform: rotate(45deg); font: 800 13px var(--font-display); }
+.pin-found { background: var(--color-signal); }
+.pin-lost { background: #fff; }
+.pin-selected { background: var(--color-ink); color: #fff; }
+
+/* Tailwind's image reset breaks Leaflet tiles without this */
+.leaflet-container img { max-width: none !important; }
+.leaflet-container { font-family: var(--font-sans); }

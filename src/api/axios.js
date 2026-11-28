@@ -1,6 +1,7 @@
 import axios from "axios";
+import { API_ORIGIN } from "../constants";
 
-const API = "http://localhost:8081/api";
+const API = `${API_ORIGIN}/api`;
 const api = axios.create({ baseURL: API });
 
 // Attach the access token to every request
